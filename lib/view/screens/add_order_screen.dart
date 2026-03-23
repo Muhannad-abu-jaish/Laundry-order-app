@@ -53,7 +53,8 @@ class _AddOrderScreenState extends State<AddOrderScreen> {
     return BlocListener<OrderBloc, OrderState>(
       listener: (context, state) {
         if (state is OrdersLoaded) {
-          // بعد الإضافة بنجاح ارجع للقائمة
+
+          //After adding new order, close the screen
           Navigator.pop(context);
         }
         if (state is OrderError) {
@@ -125,7 +126,7 @@ class _AddOrderScreenState extends State<AddOrderScreen> {
                     if (val == null || val.trim().isEmpty) {
                       return 'Phone number is required';
                     }
-                    if (val.length < 8) {
+                    if (val.length != 8) {
                       return 'Enter a valid phone number';
                     }
                     return null;
@@ -170,7 +171,7 @@ class _AddOrderScreenState extends State<AddOrderScreen> {
                 ),
                 SizedBox(height: sh * 0.02),
 
-                // Number of Items + Price per Item (جنب بعض)
+                // Number of Items + Price per Item
                 Row(
                   children: [
                     // Number of Items
@@ -209,7 +210,7 @@ class _AddOrderScreenState extends State<AddOrderScreen> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          _buildLabel('Price / Item (\$)', sw),
+                          _buildLabel('Price / Item (\KWD)', sw),
                           _buildTextField(
                             controller: _priceController,
                             hint: '0.00',
@@ -237,7 +238,7 @@ class _AddOrderScreenState extends State<AddOrderScreen> {
                 ),
                 SizedBox(height: sh * 0.025),
 
-                // Total Price (محسوب تلقائياً)
+                // Total Price
                 Container(
                   width: double.infinity,
                   padding: EdgeInsets.symmetric(
@@ -262,7 +263,7 @@ class _AddOrderScreenState extends State<AddOrderScreen> {
                         ),
                       ),
                       Text(
-                        '\$${_totalPrice.toStringAsFixed(2)}',
+                        '\ ${_totalPrice.toStringAsFixed(2)}',
                         style: TextStyle(
                           fontSize: sw * 0.05,
                           fontWeight: FontWeight.bold,
@@ -327,7 +328,7 @@ class _AddOrderScreenState extends State<AddOrderScreen> {
     }
   }
 
-  // Helper: Label فوق كل حقل
+  // Custom Label
   Widget _buildLabel(String text, double sw) {
     return Padding(
       padding: EdgeInsets.only(bottom: sw * 0.02),
@@ -342,7 +343,7 @@ class _AddOrderScreenState extends State<AddOrderScreen> {
     );
   }
 
-  // Helper: TextField موحّد
+  // Custom TextField
   Widget _buildTextField({
     required TextEditingController controller,
     required String hint,

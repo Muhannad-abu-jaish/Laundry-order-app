@@ -83,7 +83,7 @@ class OrderBloc extends Bloc<OrderEvent, OrderState> {
 
     // Filter orders
     on<FilterOrders>((event, emit) async {
-      emit(OrderLoading());
+      //emit(OrderLoading());
       try {
         final orders = event.status == null
             ? await _db.getAllOrders()

@@ -24,7 +24,6 @@ class OrderCard extends StatelessWidget {
     }
   }
 
-  // الحالة التالية في الـ Flow
   String? _nextStatus() {
     switch (order.status) {
       case 'Received':
@@ -34,7 +33,7 @@ class OrderCard extends StatelessWidget {
       case 'Ready':
         return 'Delivered';
       default:
-        return null; // Delivered = نهاية الـ Flow
+        return null;
     }
   }
 
@@ -60,7 +59,7 @@ class OrderCard extends StatelessWidget {
       child: IntrinsicHeight(
         child: Row(
           children: [
-            // الشريط الأحمر على اليسار
+            // Red line on the left
             Container(
               width: screenWidth * 0.012,
               decoration: const BoxDecoration(
@@ -72,14 +71,14 @@ class OrderCard extends StatelessWidget {
               ),
             ),
 
-            // محتوى الكارد
+            // Card content
             Expanded(
               child: Padding(
                 padding: EdgeInsets.all(screenWidth * 0.035),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    // اسم العميل
+                    // Client name
                     Text(
                       order.customerName,
                       style: TextStyle(
@@ -129,11 +128,11 @@ class OrderCard extends StatelessWidget {
                     ),
                     SizedBox(height: screenHeight * 0.012),
 
-                    // Status Badge + Price + زر التحديث
+                    // Status Badge + Price + Update button
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        // Status Badge — قابل للضغط لتحديث الحالة
+                        // Status Badge — button
                         GestureDetector(
                           onDoubleTap: next == null
                               ? null
@@ -168,7 +167,7 @@ class OrderCard extends StatelessWidget {
 
                         // Total Price
                         Text(
-                          '\$${order.totalPrice.toStringAsFixed(2)}',
+                          '\ ${order.totalPrice.toStringAsFixed(2)} KWD',
                           style: TextStyle(
                             fontSize: screenWidth * 0.045,
                             fontWeight: FontWeight.bold,
@@ -178,7 +177,7 @@ class OrderCard extends StatelessWidget {
                       ],
                     ),
 
-                    // تلميح للضغط على الحالة
+                    // Hint for double tap
                     if (next != null)
                       Padding(
                         padding: EdgeInsets.only(top: screenHeight * 0.006),
